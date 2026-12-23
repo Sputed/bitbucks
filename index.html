@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bitbucks (BTB) — Email Wallet</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div class="logo"><span>₿</span> Bitbucks</div>
+    <div class="user-controls hidden" id="userControls">
+      <span class="wallet-id" id="userEmailDisplay"></span>
+      <button class="btn-outline" id="logoutBtn">Log Out</button>
+    </div>
+  </header>
+
+  <!-- Authentication View -->
+  <div class="card auth-card" id="authView">
+    <h2 id="authTitle">Sign In to Bitbucks</h2>
+    <p class="subtitle" id="authSubtitle">Access your virtual BTB wallet using your email.</p>
+
+    <form id="authForm" class="form-group">
+      <input type="email" id="emailInput" placeholder="Email address (e.g., alex@example.com)" required>
+      <input type="password" id="passwordInput" placeholder="Password" required>
+      <button type="submit" class="btn btn-primary" id="authSubmitBtn">Sign In</button>
+    </form>
+
+    <div class="auth-switch">
+      <span id="authSwitchText">Don't have an account?</span>
+      <button type="button" class="link-btn" id="toggleAuthModeBtn">Create one</button>
+    </div>
+  </div>
+
+  <!-- Dashboard View -->
+  <div id="dashboardView" class="dashboard hidden">
+    <!-- Balance Card -->
+    <div class="card">
+      <div class="balance-top">
+        <span class="balance-label">Available Balance</span>
+        <span class="wallet-badge" id="walletIdDisplay">ID: BTB-0000</span>
+      </div>
+      <div class="balance-amount" id="balanceDisplay">100.00 BTB</div>
+      <div class="rate-ticker">
+        <span>1 BTB ≈ $<span id="usdRate">2.50</span> USD</span>
+        <span class="badge up" id="rateChange">+0.00%</span>
+        <span>• Portfolio: $<span id="usdTotal">250.00</span></span>
+      </div>
+    </div>
+
+    <!-- Actions Grid -->
+    <div class="grid">
+      <!-- Mining -->
+      <div class="card">
+        <h2>⛏️ Mine Bitbucks</h2>
+        <p class="mine-info">Click the miner 5 times to verify a block and earn <strong>+15.00 BTB</strong>.</p>
+        <div class="progress-bar">
+          <div class="progress-fill" id="mineProgress"></div>
+        </div>
+        <button class="btn btn-primary" id="mineBtn">Hash Block (0/5)</button>
+      </div>
+
+      <!-- Send via Email -->
+      <div class="card">
+        <h2>💸 Send Bitbucks</h2>
+        <div class="form-group">
+          <input type="email" id="recipientInput" placeholder="Recipient email (e.g., sam@example.com)">
+          <input type="number" id="amountInput" placeholder="Amount (BTB)" min="0.01" step="0.01">
+        </div>
+        <button class="btn btn-secondary" id="sendBtn">Send to Email</button>
+      </div>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="card">
+      <div class="ledger-header">
+        <h2>📜 Transaction Ledger</h2>
+        <span class="ledger-note">Registered emails receive funds automatically</span>
+      </div>
+      <ul class="tx-list" id="txList"></ul>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
